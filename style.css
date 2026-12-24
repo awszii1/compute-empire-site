@@ -1,0 +1,62 @@
+:root{--sky:#adcadb;--paper:#fcf0dc;--tile:#fff8ea;--ink:#2f3352;--body:#574d58;--line:#e0c9a6;--orange:#f4a650;--sea:#1f5f82;--wood:#b8763f;
+--display:"Pixelify Sans",ui-rounded,system-ui,sans-serif;--text:"Plus Jakarta Sans",system-ui,sans-serif;--page:1120px;--gap:clamp(1.25rem,4vw,3.5rem)}
+@font-face{font-family:"Pixelify Sans";src:url(fonts/PixelifySans.ttf);font-weight:400 700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/PlusJakartaSans-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/PlusJakartaSans-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font:500 1.0625rem/1.65 var(--text);color:var(--body);background:var(--paper)}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{color:var(--ink);overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h1,h2{line-height:1.12;letter-spacing:-.015em}
+h1{font-size:clamp(2.4rem,5vw,3.9rem)}
+h2{font-size:clamp(1.75rem,3.2vw,2.5rem)}
+h3{font-size:1.125rem;line-height:1.35}
+a{color:var(--sea);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,var(--page));margin-inline:auto}
+header{background:var(--sky)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.1rem}
+.name{font:600 1.4rem/1 var(--display);color:var(--ink);text-decoration:none}
+nav{display:flex;gap:1.5rem}
+nav a{color:var(--ink);font-weight:700;padding-block:.6rem}
+.hero{background:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--gap)}
+.hero p{color:var(--ink);font-size:1.2rem;margin-block:1.1rem 1.8rem;max-width:26rem}
+.hero .soon{font-weight:700;margin:1rem 0 0;font-size:1rem}
+/* The same button as in the game: flat color, dark edge, small shadow. */
+.button{display:inline-block;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border:2px solid var(--ink);border-radius:.6rem;box-shadow:0 4px 0 var(--ink)}
+.button:hover{filter:brightness(1.06)}
+.button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);align-items:center}
+.split p,.move p{margin-top:.9rem;max-width:34rem}
+.shot{border:3px solid var(--ink);border-radius:.7rem}
+/* The rooms stand on the page's own sky, so their picture edges fade out. */
+.room{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.move{background:var(--sky);padding-bottom:0}
+.move p{color:var(--ink)}
+.campus{padding-block:0;border-block:4px solid var(--ink)}
+.campus img{max-height:46rem;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:0;list-style:none}
+.facts p{margin-top:.35rem}
+.help{background:var(--tile);border-top:2px solid var(--line)}
+.help .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--gap)}
+.help p{margin-top:.9rem}
+details{border-top:2px solid var(--line)}
+details:last-child{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;color:var(--ink);font-weight:700;padding-block:1rem}
+details p{margin:0 0 1.2rem}
+footer{background:var(--ink);color:var(--paper);padding-block:2.2rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}
+footer a{color:var(--paper)}
+.policy{max-width:44rem;padding-block:clamp(2.5rem,6vw,4.5rem)}
+.policy h1{font-size:clamp(2.2rem,5vw,3.25rem)}
+.policy h2{font-size:1.6rem;margin-top:2.4rem}
+.policy p,.policy ul{margin-top:.8rem}
+.policy ul{padding-left:1.2rem}
+.policy li+li{margin-top:.4rem}
+.short{background:var(--tile);border:2px solid var(--line);border-radius:.7rem;padding:1.1rem 1.3rem}
+@media(max-width:760px){.hero .wrap,.split,.help .wrap,.facts{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-top:1.5rem;gap:1rem}nav{gap:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
